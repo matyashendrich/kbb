@@ -273,7 +273,39 @@ type -a python3 vim bash</code></pre>
         </details>
 
         <details>
-            <summary>5. Tipy a triky</summary>
+            <summary>5. Dev Tools</summary>
+            <div class="content">
+                <details>
+                    <summary>Tlačítko (Login)</summary>
+                    <div class="content">
+                        <h3>Síť (Network): sleduj požadavky</h3>
+                        <ol>
+                            <li>Otevři nástroje vývojáře klávesou <code>F12</code> a přepni na kartu <strong>Síť (Network)</strong>.</li>
+                            <li>Klikni na <strong>Login</strong>. Pokud je seznam prázdný, zkontroluj, že je záznam sítě zapnutý, a klikni znovu.</li>
+                            <li>Najdi nový požadavek, často <code>POST</code> na <code>login</code>, <code>auth</code> nebo <code>api/login</code>.</li>
+                            <li>V <strong>Záhlaví (Headers)</strong> zkontroluj stavový kód. <code>200</code> obvykle znamená úspěšnou odpověď, <code>400</code> nebo <code>401</code> odmítnutí požadavku.</li>
+                            <li>V <strong>Odpovědi (Response)</strong> hledej případný JWT token (často začíná <code>eyJ</code>). V <strong>Data (Payload)</strong> zkontroluj odeslané údaje.</li>
+                        </ol>
+
+                        <h3>Konzole (Console): sleduj chyby</h3>
+                        <ol>
+                            <li>Přepni na kartu <strong>Konzole (Console)</strong> a znovu klikni na <strong>Login</strong>.</li>
+                            <li>Hledej chyby jako <code>CORS error</code>, <code>Failed to fetch</code> nebo <code>Uncaught TypeError</code>.</li>
+                        </ol>
+
+                        <h3>Když se po kliknutí nic nestane</h3>
+                        <ul>
+                            <li>Zkus stisknout <code>Enter</code> v poli pro heslo.</li>
+                            <li>Dočasně vypni blokátor reklam pro danou stránku a zkus akci znovu.</li>
+                            <li>Klikni pravým tlačítkem na tlačítko a vyber <strong>Prozkoumat (Inspect)</strong>. Zkontroluj atribut <code>disabled</code> a případné obslužné funkce v panelu <strong>Event Listeners</strong>.</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </details>
+
+        <details>
+            <summary>6. Tipy a triky</summary>
             <div class="content">
                 <h3>URL Encoding</h3>
                 <ul>

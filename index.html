@@ -37,6 +37,28 @@
             margin-bottom: 30px;
         }
 
+        .search {
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            background: var(--code-bg);
+            color: var(--white);
+            font: inherit;
+        }
+
+        .search:focus-visible, summary:focus-visible {
+            outline: 2px solid var(--white);
+            outline-offset: 2px;
+        }
+
+        .search-status {
+            min-height: 1.5em;
+            margin: 0 0 20px;
+            color: var(--muted);
+        }
+
         /* Rozbalovací seznam */
         details {
             margin-bottom: 10px;
@@ -119,6 +141,10 @@
 
     <div class="container">
         <h1>CTF Cheat Sheet</h1>
+
+        <label for="category-search">Hledat kategorii nebo podkategorii</label>
+        <input id="category-search" class="search" type="search" placeholder="Např. sudo, rshell, cron" autocomplete="off">
+        <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
 
         <details>
             <summary>1. Command Injection</summary>
@@ -239,5 +265,55 @@ type -a python3 vim bash</code></pre>
 
     </div>
 
+    <script>
+        const searchInput = document.getElementById('category-search');
+        const searchStatus = document.getElementById('search-status');
+        const categories = [...document.querySelectorAll('.container > details')];
+        const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('cs');
+        let previousOpenState = null;
+
+        searchInput.addEventListener('input', () => {
+            const query = normalize(searchInput.value.trim());
+
+            if (!query) {
+                categories.forEach(category => {
+                    category.hidden = false;
+                    category.querySelectorAll('details').forEach(child => child.hidden = false);
+                });
+                if (previousOpenState) {
+                    previousOpenState.forEach((wasOpen, detail) => { detail.open = wasOpen; });
+                    previousOpenState = null;
+                }
+                searchStatus.textContent = '';
+                return;
+            }
+
+            if (!previousOpenState) {
+                previousOpenState = new Map(
+                    categories.flatMap(category => [category, ...category.querySelectorAll('details')])
+                        .map(detail => [detail, detail.open])
+                );
+            }
+
+            let visible = 0;
+            categories.forEach(category => {
+                const categoryMatches = normalize(category.querySelector(':scope > summary').textContent).includes(query);
+                const children = [...category.querySelectorAll(':scope > .content > details')];
+                let matchingChildren = 0;
+
+                children.forEach(child => {
+                    const matches = normalize(child.querySelector(':scope > summary').textContent).includes(query);
+                    child.hidden = !categoryMatches && !matches;
+                    child.open = matches;
+                    if (matches) matchingChildren++;
+                });
+
+                category.hidden = !categoryMatches && matchingChildren === 0;
+                category.open = !category.hidden;
+                if (!category.hidden) visible++;
+            });
+            searchStatus.textContent = visible ? '' : 'Žádná odpovídající kategorie.';
+        });
+    </script>
 </body>
 </html>

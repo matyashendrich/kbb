@@ -135,6 +135,10 @@
             color: var(--white);
             font-weight: normal;
         }
+
+        a {
+            color: var(--white);
+        }
     </style>
 </head>
 <body>
@@ -250,7 +254,26 @@ type -a python3 vim bash</code></pre>
         </details>
 
         <details>
-            <summary>4. Tipy a triky</summary>
+            <summary>4. JWT Login</summary>
+            <div class="content">
+                <p>Po přihlášení hledej token v cookie, úložišti prohlížeče nebo v hlavičce <code>Authorization: Bearer TOKEN</code>. Typický podepsaný JWT má tvar <code>HEADER.PAYLOAD.SIGNATURE</code>.</p>
+
+                <h3>Co zkontrolovat</h3>
+                <ul>
+                    <li><strong>Header:</strong> <code>alg</code> (algoritmus podpisu) a případně <code>kid</code> (identifikátor klíče).</li>
+                    <li><strong>Payload:</strong> <code>sub</code> (uživatel), <code>role</code>, <code>exp</code> (platnost), <code>iss</code> (vydavatel) a <code>aud</code> (příjemce).</li>
+                    <li><strong>Podpis:</strong> dekódování payloadu neověřuje pravost tokenu. Změněný token bez platného podpisu musí server odmítnout.</li>
+                </ul>
+
+                <h3>Test přihlášení v CTF</h3>
+                <p>Porovnej odpověď chráněné stránky s platným tokenem, bez tokenu a s upraveným tokenem. Zkontroluj, zda server správně odmítá token po vypršení <code>exp</code> a nepovoluje nepodepsaný token s <code>alg: none</code>.</p>
+                <pre><code>curl -i -H 'Authorization: Bearer TOKEN' https://CTF_HOST/api/me</code></pre>
+                <p>Další podrobnosti: <a href="https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP JWT Cheat Sheet</a>.</p>
+            </div>
+        </details>
+
+        <details>
+            <summary>5. Tipy a triky</summary>
             <div class="content">
                 <h3>URL Encoding</h3>
                 <ul>
